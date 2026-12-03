@@ -1,13 +1,13 @@
 {
-  "base_dir": "/media/SSP/mail_respaldo/cilssp04",
+  "base_dir": "/media/compartida/host",
   "accounts": [
     
     {
-      "name": "cilssp04",
+      "name": "Host",
       "imap_host": "imap.rosario.gob.ar",
       "imap_port": 993,
-      "username": "Aserran1",
-      "password": "Sabril24"
+      "username": "USUARIO",
+      "password": "CONTRASEÑA"
     }
 ]
 }
