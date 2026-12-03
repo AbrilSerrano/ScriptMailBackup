@@ -1,0 +1,6 @@
+cat << 'EOF' > .gitignore
+config.json
+*.log
+__pycache__/
+*.pyc
+EOF
