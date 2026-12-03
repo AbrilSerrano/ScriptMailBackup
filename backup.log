@@ -823,3 +823,23 @@
 2026-12-03 10:41:56,504 INFO INBOX.pruebaEnviados → 0 nuevos
 2026-12-03 10:41:56,504 INFO Total nuevos en cilssp04: 0
 2026-12-03 10:41:56,504 INFO Backup terminado
+2026-12-03 10:52:24,079 INFO 
+2026-12-03 10:52:24,080 INFO Cuenta: cilssp04
+2026-12-03 10:52:24,407 INFO Carpetas detectadas: 5
+2026-12-03 10:52:24,416 INFO INBOX → 0 nuevos
+2026-12-03 10:52:24,422 INFO INBOX.Borradores → 0 nuevos
+2026-12-03 10:52:24,432 INFO INBOX.Enviados → 0 nuevos
+2026-12-03 10:52:24,438 INFO INBOX.prueba → 0 nuevos
+2026-12-03 10:52:24,449 INFO INBOX.pruebaEnviados → 0 nuevos
+2026-12-03 10:52:24,450 INFO Total nuevos en cilssp04: 0
+2026-12-03 10:52:24,450 INFO Backup terminado
+2026-12-03 11:02:53,327 INFO 
+2026-12-03 11:02:53,327 INFO Cuenta: cilssp04
+2026-12-03 11:02:53,659 INFO Carpetas detectadas: 5
+2026-12-03 11:02:53,669 INFO INBOX → 0 nuevos
+2026-12-03 11:02:53,676 INFO INBOX.Borradores → 0 nuevos
+2026-12-03 11:02:53,688 INFO INBOX.Enviados → 0 nuevos
+2026-12-03 11:02:53,695 INFO INBOX.prueba → 0 nuevos
+2026-12-03 11:02:53,707 INFO INBOX.pruebaEnviados → 0 nuevos
+2026-12-03 11:02:53,708 INFO Total nuevos en cilssp04: 0
+2026-12-03 11:02:53,708 INFO Backup terminado
