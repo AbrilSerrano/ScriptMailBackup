@@ -1,0 +1,164 @@
+================================================================================
+
+INSTRUCTIVO DE USO — EXPORTADOR DE THUNDERBIRD A EML (exportar_thunderbird.py)
+
+================================================================================
+
+
+
+1. REQUISITOS PREVIOS
+
+--------------------------------------------------------------------------------
+
+El script utiliza únicamente librerías estándar de Python 3 (no requiere
+
+instalar paquetes externos ni crear entorno virtual).
+
+
+
+- Cerrar Thunderbird antes de iniciar para evitar bloqueos de archivos (.parentlock):
+
+  pkill -f thunderbird
+
+
+2. LOCALIZAR LA CARPETA DE CORREOS DE THUNDERBIRD
+
+--------------------------------------------------------------------------------
+
+En Ubuntu (instalación por Snap, estándar en versiones recientes), los perfiles
+
+se alojan dentro de snap/thunderbird. Ejecutá el siguiente comando para listar
+
+los perfiles y detectar dónde están los correos:
+
+
+  find /home -maxdepth 6 -type d \( -name "Mail" -o -name "ImapMail" \) 2>/dev/null
+
+
+- Si el usuario tiene cuentas POP o carpetas locales archivadas: la ruta
+
+  terminará en .../xxxxxxxx.default/Mail (adentro suele estar "Local Folders"
+  y/o "pop.rosario.gob.ar").
+
+- Si el usuario usa IMAP: la ruta terminará en .../xxxxxxxx.default/ImapMail.
+
+- ( También se puede pasar directamente la carpeta raíz del perfil
+
+  .../xxxxxxxx.default y el script escaneará todo).
+
+
+
+3. CREAR LA CARPETA DONDE IRA EL SCRIPT
+
+--------------------------------------------------------------------------------
+
+Creá una carpeta
+
+Asegurate de tener ahí adentro los dos archivos:
+
+  1. exportar_thunderbird.py  (el script)
+
+  2. config_export.json       (el archivo de configuración)
+
+
+
+4. CONFIGURAR config_export.json
+
+--------------------------------------------------------------------------------
+
+Editá el archivo de configuración con las rutas verificadas en el paso 2 y la
+
+carpeta destino del servidor de respaldo:
+
+
+
+  nano /root/exportar_thunderbird/config.json
+
+
+ARCHIVO CONFIG:
+
+
+
+{
+
+  "thunderbird_dir": "/home/USUARIO/snap/thunderbird/common/.thunderbird/PERFIL.default/Mail",
+
+  "destino_dir": "/media/ssp/mail_respaldo/NOMBRE_USUARIO",
+
+  "email_usuario": "usuario@rosario.gov.ar",
+
+  "incluir_basura": false,
+
+  "aplanar_raiz_cuenta": true
+
+}
+
+
+
+Referencia de parámetros:
+
+- thunderbird_dir     : Ruta exacta a la carpeta Mail, Local Folders o al
+
+                        perfil .default detectado en el paso 2.
+
+- destino_dir         : Carpeta del usuario en el servidor donde guarda los
+
+                        backups mailBackupV3.py.
+
+- email_usuario       : Correo del usuario (para identificar sus mails enviados
+
+                        y nombrarlos con "Para Destinatario"). Si se deja "",
+
+                        intenta leerlo solo desde prefs.js.
+
+- incluir_basura      : false ignora Trash, Papelera, Spam, Junk y Unsent
+
+                        Messages. Cambiar a true solo si se necesita rescatar
+
+                        correos borrados.
+
+- aplanar_raiz_cuenta : true evita crear subcarpetas intermedias
+
+                        (pop.rosario.gob.ar/ o Local_Folders/), volcando Inbox/,
+
+                        Sent/ y las carpetas personalizadas directo al nivel
+
+                        raíz del usuario.
+
+
+
+5. EJECUTAR LA EXPORTACIÓN
+
+--------------------------------------------------------------------------------
+
+Corré el script desde la carpeta donde está el config.json:
+
+
+
+  cd /root/exportarMails
+
+  python3 exportarMailsV2.py
+
+
+
+Qué hace el script automáticamente:
+
+- Lee todos los archivos Mbox (sin extensión) y subcarpetas .sbd (eliminando
+
+  la extensión .sbd en el destino).
+
+- Exporta cada mensaje en formato .eml crudo intacto con el formato estándar:
+
+  YYYY-MM-DD - Interlocutor - Asunto.eml (y "Para Destinatario" en enviados).
+
+- Genera un archivo oculto .tb_exportados.json en cada carpeta destino para
+
+  evitar duplicados si volvés a ejecutar el script más adelante.
+
+- Aplica chmod -R 777 sobre la carpeta destino al finalizar para que cualquier
+
+  usuario pueda leer los respaldos.
+
+
+
+Listo :D 
